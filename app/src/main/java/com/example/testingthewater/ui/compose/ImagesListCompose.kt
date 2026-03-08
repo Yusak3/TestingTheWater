@@ -4,7 +4,6 @@ import android.net.Uri
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,7 +13,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
@@ -28,7 +26,9 @@ import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
 @Composable
-fun ImageListCompose(imagesList: SnapshotStateList<Uri>, enableDragging: MutableState<Boolean>) {
+fun ImageListCompose(
+    imagesList: SnapshotStateList<Uri>,
+) {
     val hapticFeedback = LocalHapticFeedback.current
 
     val lazyListState = rememberLazyListState()
@@ -49,30 +49,30 @@ fun ImageListCompose(imagesList: SnapshotStateList<Uri>, enableDragging: Mutable
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(items = imagesList, key = { it }) {
-            ReorderableItem(reorderableListState, key = it) { isDragging ->
+            ReorderableItem(
+                state = reorderableListState,
+                key = it
+            ) { isDragging ->
                 val elevation by animateDpAsState(if (isDragging) 4.dp else 0.dp)
 
                 Surface(shadowElevation = elevation) {
-                    Row {
-                        AsyncImage(
-                            model = it,
-                            contentDescription = "Selected Photo",
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .draggableHandle(
-                                    enabled = enableDragging.value,
-                                    onDragStarted = {
-                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                                    },
-                                    onDragStopped = {
-                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                    }
-                                )
-                                .height(250.dp)
-                                .clip(RoundedCornerShape(8.dp)),
-                            contentScale = ContentScale.Crop
-                        )
-                    }
+                    AsyncImage(
+                        model = it,
+                        contentDescription = "Selected Photo",
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .longPressDraggableHandle(
+                                onDragStarted = {
+                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+                                },
+                                onDragStopped = {
+                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                                }
+                            )
+                            .height(250.dp)
+                            .clip(RoundedCornerShape(8.dp)),
+                        contentScale = ContentScale.Crop
+                    )
                 }
             }
         }
