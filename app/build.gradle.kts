@@ -48,6 +48,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation("sh.calvin.reorderable:reorderable:3.0.0")
     implementation("io.coil-kt.coil3:coil-compose:3.4.0")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
