@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,9 +23,9 @@ import com.example.testingthewater.ui.compose.ImageListCompose
 
 @Composable
 fun PhotoPickerScreen(
-    modifier: Modifier
+    modifier: Modifier,
+    imagesList: SnapshotStateList<Uri>,
 ) {
-    val imagesList = remember { mutableStateListOf<Uri>() }
     val photoPicker = rememberLauncherForActivityResult(
         ActivityResultContracts.PickMultipleVisualMedia(5)
     ) { uris ->
